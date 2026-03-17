@@ -1,0 +1,30 @@
+services:
+  race-warehouse-db:
+    container_name: race-warehouse-db
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5466:5432"
+    volumes:
+      - ./data/postgres_data:/var/lib/postgresql/data
+
+#  backend:
+#    build:
+#      context: ./backend
+#      dockerfile: Dockerfile
+#    restart: unless-stopped
+#    ports:
+#      - "8000:8000"
+#    environment:
+#      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/race_warehouse
+#      DEBUG: "true"
+#    depends_on:
+#      db:
+#        condition: service_healthy
+#    volumes:
+#      - ./backend:/app
+
+volumes:
+  postgres_data:
