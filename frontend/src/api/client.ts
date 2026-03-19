@@ -12,7 +12,9 @@ import type {
   QueryParams,
 } from '../types'
 
-const BASE_URL = '/api'
+// VITE_API_BASE_URL - адрес бэкенда без суффикса `/api`.
+// Пример: http://localhost:8000
+const BASE_URL = `${(import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')}/api`
 
 function buildQueryString(params: QueryParams): string {
   const parts: string[] = []
