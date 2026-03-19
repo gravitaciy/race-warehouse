@@ -63,6 +63,8 @@ build/
 coverage/
 .turbo/
 .parcel-cache/
+tsconfig.node.tsbuildinfo
+tsconfig.app.tsbuildinfo
 
 ### Docker / containers
 *.pid
